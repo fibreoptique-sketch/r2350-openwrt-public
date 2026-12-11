@@ -1,0 +1,35 @@
+From 24d10440d1fa8d97202c0bedc4c235bde82ae044 Mon Sep 17 00:00:00 2001
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+Date: Sun, 29 Nov 2026 16:47:09 +0100
+Subject: [PATCH 501/510] wifi: ath6kl: use kvfree() for firmware
+
+ar->fw is allocated with vmalloc() for API 2 and later firmware, but
+with kmemdup() for API 1 firmware and for testmode firmware. vfree()
+only handles the former, so unloading the driver in the kmemdup() case
+warns "Trying to vfree() nonexistent vm area" and leaks the buffer.
+Use kvfree() to handle both.
+
+Observed when unloading an AR6006 hw1.1 with fw.ram.bin. With this
+patch the warning is gone (tested on a big-endian QCA9563 with
+backports 6.18.55).
+
+Fixes: 8437754c8335 ("ath6kl: Use vmalloc instead of kmalloc for fw")
+Cc: stable@vger.kernel.org
+Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+---
+ drivers/net/wireless/ath/ath6kl/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/ath/ath6kl/core.c b/drivers/net/wireless/ath/ath6kl/core.c
+index 830350b..efd2d16 100644
+--- a/drivers/net/wireless/ath/ath6kl/core.c
++++ b/drivers/net/wireless/ath/ath6kl/core.c
+@@ -348,7 +348,7 @@ void ath6kl_core_cleanup(struct ath6kl *ar)
+ 
+ 	kfree(ar->fw_board);
+ 	kfree(ar->fw_otp);
+-	vfree(ar->fw);
++	kvfree(ar->fw);
+ 	kfree(ar->fw_patch);
+ 	kfree(ar->fw_testscript);
+ 

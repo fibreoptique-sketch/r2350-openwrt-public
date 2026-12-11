@@ -1,0 +1,137 @@
+From mboxrd@z Thu Jan  1 00:00:00 1970
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796040984;
+	b=JBuLClM9sUJkR6Qo4XkeNHxz47Q/rkNijrXqcHAlLafCjFH9KHl7JY/kByvVunx15kBe
+	 YjHB3H1dmUP6DWSlf2oU3P23CxEex5AYpiTeb4732PtZG1ByK+nqvFy7TTvAScsRQoFXh
+	 YoMw39vcHkxxaHql7eOHJQY0ynBmx95xr1Wp6zKBQr4fc7L/S6iqXXGD+tJ4F3Pn8iY4w
+	 I8NrD32EXnoPnG4bTVoNKDspp07lwmyO9vxcgWlphKJihuK0zqs5BwF7UaygoelneIpG/
+	 huLjvWAZU/bwpS1SnKe9JMtuIb9cTgT+Mm/s1ofz4stcRnaCUT9Pz843GRtIFHVUfSQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040984;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=FzgmLTIDCdQgR5qNtgslCf7prHtVTfi+PO51hiX84Ag=;
+	b=IWCeQwoUAQK85X2LwUk7rCh/Qis20uUvC/bEC9RC6ArkgqlpjHHsLEWLx1drmDAcXRP8
+	 23/C2wCRD1RV3EYMfJTRgewIqcdBqQh5/1a3EzBwvLKOFSaBmw3En7+OL+4gYPlv0OYFS
+	 uqE5mM6Fq32ZnnD4IywmbnbFdSBNbjqVUqhHH0sT21d3lOPtZB7MfjFv3FFc2UswCN3m4
+	 dYSzFvkF/0938mGlJt0ml7CcCzWG4pCu25jEjPEQ0JDRnT8WhCZchhX1P/Ud8DDVd/y7P
+	 a1JS7lUtdtnKE9sEXBHi5YEIlCl5QTbYCl/KgOWtEiNt6KGBkdk/2CgBKPDhnjy4FPw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iOTrRRXx;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F412606A31C
+	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 12:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F412606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iOTrRRXx
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso4530092f8f.1
+        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 04:16:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796040983; x=1796645783; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FzgmLTIDCdQgR5qNtgslCf7prHtVTfi+PO51hiX84Ag=;
+        b=iOTrRRXxtdHRIVE8F3AXwEuTQxeFLNjI0CwzTN+Ri7j7Y1XxQ47y8yM+0D006iV1Bh
+         kYXdUwaPbIuFkuO+cQ8hZdix1b8iHmgu03WGt8DO9FKURKhuKnYbLCNzjtv61qpbGEf9
+         5aTI32rBj8ZHmlIzsFYKiWdWZi1TcqBRfvjHHUSb13ZeuOgJ0G47M9sff9MQnWIaVIsx
+         5v8QWGfaZmSYBVtSLGKcJb3PYuGDvl4Dayqtf51v5D8E9ydFxbzy8O7ICFb7weU77Gza
+         YvPpPx/4lqeLijt6s0GImig97e3tuLX+FgtSslZO+9SfJf5H2RdLUHc+KPS0x3KN9O0r
+         OilQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796040983; x=1796645783;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FzgmLTIDCdQgR5qNtgslCf7prHtVTfi+PO51hiX84Ag=;
+        b=1A+TMxJX2pDjnDFKnbsXoxBApD6gA7KQePdfAyLE/O3TJ76LDQcm50fMvlPOG+ANhb
+         ga0Ouu9fOgrkaZygJfrgHIqQnth/pvq5b6AnsiH8KXJg8446GubA+K2g3H/FQPPnKV6G
+         0SHXobGMzNtuw0qMtL9h/4+9iGjGyT5ZCJV3uCRpSKi9NkDwPm1vyq39D20Q/DsE9j9G
+         6j0xsOcmqrz0QOhkSf39DsGAgnvLvTR408V5g9L3iP/8/bGJYe4vMU1/JskjsUiqFpXi
+         /k9EktTZNrcrkg+VJSGlfIycIsTZHTsD61+SR0OOtBtCzsdiMWj5MsNFD2dlM9gLc26z
+         rBow==
+X-Gm-Message-State: APuU4Z+S5VdxBrzJMXvRXbPgHygLavuXjkFDYet2utQaYAXrif5HLAss
+	07rEriuQUGII5WBW9YVQ78wIzqg0Yr01kdUU4ylp+R/K4uIWEaQW0Igh5NJkqqxk
+X-Gm-Gg: AZFdTZfcD5xlWPy4ahmVaHyCTebwn29ttySpyPyMO7x5529nBzlKZfXE1LAxB4/RBfz
+	K9D1eaSLjjE3qJwZmS4HA2upFGQV/fdTJ0jIFi63ryrkDPjYpDAoz02iBkvClJ8iUN2XCoSSlR+
+	/Yiq/NHaLqL8vDfqq9ylKmlhWkFVNYFyY5FnAEVJtg/8c0Jnz4Nzq+LC2So9PIPNmJOWaA6pfKd
+	gLMnyZS8VozgKi6t1z/LoF70N6SaSkUImcl0nkAasQAGlQgPUF1J1KATcUSZyFw/xvCATwKrFZ8
+	uccQoep9gPluSAHGgAi94BBCRTg5VQX3yZQx16KZnCon0G++F74FgiuijY1c3HaKYuR/zqUL1w5
+	i1A56e736Sw4LeNoT+7NRtYA+EquSmC5D2iSXC1VCUI+Sqd9ND2HK4MvOZTnTTFLFsr9zmWFria
+	d2TtCBu3LqSPMbbQ0xytVjoP4HYmhTH3RhOiBltByv2a/PPwfxbi2HfowOp7RsNQopO61gOYOHE
+	B3M+z+iytQLFxGPfo3S/4VjkDjGEuhC9zSAli5d9exivIziC+JXCl8QUzUDsHzQrBr+00s04CVh
+	0CwMZG0tQx3oTtx4gS8rKYO4pw3kCMi2YAAP1ptC5bwEGF8JNG2CCIhntRlAZ38BgZ57dBNL0B4
+	Q+RjWm65Hm1rXv508nyPT7qINKFSOAYgUL/TUiSkScEarLFrbVwDPcu1AovI6T666TaReWHIfLe
+	ZkvJwRWUPDO1jv18R02TU8ntDYcmSffA96C5T3IGbZ5AsB3LhBGsrF
+X-Received: by 2002:a05:600c:c086:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bbab2c6d69mr216317565e9.8.1796040982693;
+        Mon, 30 Nov 2026 04:16:22 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-1080-8fd8-c252-0ba8.ipv6.o2.cz. [2a00:1028:8388:a84e:1080:8fd8:c252:ba8])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbab390cf5sm493588985e9.7.2026.11.30.04.16.21
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 30 Nov 2026 04:16:22 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH ath-next] wifi: ath6kl: set the permanent MAC address of the wiphy
+Date: Mon, 30 Nov 2026 13:16:20 +0100
+Message-ID: <20261130121620.27137-1-pepe.schlehofer@gmail.com>
+X-Mailer: git-send-email 2.54.0
+X-Mailing-List: linux-wireless@vger.kernel.org
+List-Id: <linux-wireless.vger.kernel.org>
+List-Post: <mailto:linux-wireless@vger.kernel.org>
+List-Help: <mailto:linux-wireless+help@vger.kernel.org>
+List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
+List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
+List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
+Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+ath6kl never sets wiphy->perm_addr. /sys/class/ieee80211/phyN/macaddress
+then reads 00:00:00:00:00:00, while the netdev has the address the
+firmware reported. User space that takes interface addresses from the
+phy gets the zero address. OpenWrt does this for its access points,
+and ath6kl cannot change the address of its netdev afterwards.
+
+Copy the address from the ready event into wiphy->perm_addr before the
+wiphy is registered. ath6kl_init_hw_start() waits for that event, so
+the address is known by then.
+
+Fixes: bdcd81707973 ("Add ath6kl cleaned up driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+---
+On a Xiaomi AIoT AC2350 (AR6006 hw1.1 on USB, with the pending AR6006
+series), /sys/class/ieee80211/phyN/macaddress read 00:00:00:00:00:00
+before this patch and the address of the netdev after it.
+
+ drivers/net/wireless/ath/ath6kl/cfg80211.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/net/wireless/ath/ath6kl/cfg80211.c b/drivers/net/wireless/ath/ath6kl/cfg80211.c
+index c91560d55..6dea62238 100644
+--- a/drivers/net/wireless/ath/ath6kl/cfg80211.c
++++ b/drivers/net/wireless/ath/ath6kl/cfg80211.c
+@@ -3999,6 +3999,8 @@ int ath6kl_cfg80211_init(struct ath6kl *ar)
+ 		NL80211_PROBE_RESP_OFFLOAD_SUPPORT_WPS2 |
+ 		NL80211_PROBE_RESP_OFFLOAD_SUPPORT_P2P;
+ 
++	memcpy(wiphy->perm_addr, ar->mac_addr, ETH_ALEN);
++
+ 	ret = wiphy_register(wiphy);
+ 	if (ret < 0) {
+ 		ath6kl_err("couldn't register wiphy device\n");
+-- 
+2.54.0 (Apple Git-157)
+
+
