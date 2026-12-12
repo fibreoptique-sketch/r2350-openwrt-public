@@ -1,0 +1,75 @@
+Subject: [EXPERIMENT] wifi: ath6kl: send the AP-specific country on AR6006
+
+Use the documented three-byte AP country command before AP commit.
+Copy the Country IE string supplied by hostapd. The firmware constructs
+the beacon and independent reception determines the hardware result.
+
+--- a/drivers/net/wireless/ath/ath6kl/cfg80211.c
++++ b/drivers/net/wireless/ath/ath6kl/cfg80211.c
+@@ -2805,6 +2805,7 @@
+ 	int res;
+ 	int i, ret;
+ 	u16 rsn_capab = 0;
++	const u8 *country;
+ 	int inactivity_timeout = 0;
+ 
+ 	ath6kl_dbg(ATH6KL_DBG_WLAN_CFG, "%s:\n", __func__);
+@@ -2814,6 +2815,23 @@
+ 
+ 	if (vif->next_mode != AP_NETWORK)
+ 		return -EOPNOTSUPP;
++
++	if (ar->target_type == TARGET_TYPE_AR6006) {
++		if (!info->beacon.tail)
++			return -EINVAL;
++		country = cfg80211_find_ie(WLAN_EID_COUNTRY, info->beacon.tail,
++					   info->beacon.tail_len);
++		if (!country || country[1] < 3 ||
++		    country[2] < 'A' || country[2] > 'Z' ||
++		    country[3] < 'A' || country[3] > 'Z')
++			return -EINVAL;
++		res = ath6kl_wmi_ap_set_country_cmd(ar->wmi, vif->fw_vif_idx,
++						   &country[2]);
++		if (res)
++			return res;
++		ath6kl_info("AR6006: AP-specific WMI country %c%c requested\n",
++			    country[2], country[3]);
++	}
+ 
+ 	res = ath6kl_set_ies(vif, &info->beacon);
+ 
+--- a/drivers/net/wireless/ath/ath6kl/wmi.c
++++ b/drivers/net/wireless/ath/ath6kl/wmi.c
+@@ -3360,6 +3360,21 @@
+ 				  WMI_STA_BMISS_ENHANCE_CMDID,
+ 				  NO_SYNC_WMIFLAG);
+ 	return ret;
++}
++
++int ath6kl_wmi_ap_set_country_cmd(struct wmi *wmi, u8 if_idx,
++				 const u8 *country)
++{
++	struct sk_buff *skb;
++
++	skb = ath6kl_wmi_get_new_buf(3);
++	if (!skb)
++		return -ENOMEM;
++
++	memcpy(skb->data, country, 3);
++
++	return ath6kl_wmi_cmd_send(wmi, if_idx, skb, WMI_AP_SET_COUNTRY_CMDID,
++				   NO_SYNC_WMIFLAG);
+ }
+ 
+ int ath6kl_wmi_set_regdomain_cmd(struct wmi *wmi, const char *alpha2)
+--- a/drivers/net/wireless/ath/ath6kl/wmi.h
++++ b/drivers/net/wireless/ath/ath6kl/wmi.h
+@@ -2717,6 +2717,8 @@
+ int ath6kl_wmi_sta_bmiss_enhance_cmd(struct wmi *wmi, u8 if_idx, bool enable);
+ int ath6kl_wmi_set_txe_notify(struct wmi *wmi, u8 idx,
+ 			      u32 rate, u32 pkts, u32 intvl);
++int ath6kl_wmi_ap_set_country_cmd(struct wmi *wmi, u8 if_idx,
++				 const u8 *country);
+ int ath6kl_wmi_set_regdomain_cmd(struct wmi *wmi, const char *alpha2);
+ 
+ /* AP mode uAPSD */

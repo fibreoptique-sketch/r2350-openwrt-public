@@ -12,6 +12,7 @@ On OpenWrt 25.12.6 for `ath79/generic` with Linux 6.12.112 and Wi-Fi backports 6
 
 - `device/ac2350-qca6006-usb.patch` enables the USB PHY and host, sets the startup GPIO level observed to enable enumeration, and describes the existing downstream USB port. A model-wide integration still needs a verified per-unit MAC source.
 - `patches/mac80211/ath/` and `patches/hostapd/` hold the driver and hostapd patches used as the basis for the radio experiments. Consult their headers for upstream authorship.
+- `patches/experimental/` contains the opt-in AP country patch. The follow-up verified a single `PL` Country IE on two AP starts and WPA2, DHCP and two-way traffic with a Huawei Windows laptop. [Follow-up hardware report](docs/qca6006-upstream-notes.md#ap-specific-wmi-country-command)
 - `scripts/check-board-patch.sh` checks the board patch against an official OpenWrt release tag.
 - `docs/release-compatibility.md` records the stable-branch rehearsal and verification limits.
 
