@@ -24,7 +24,7 @@ Josef Schlehofer (BKPepe) authored the DTS changes for GPIO 19, the USB controll
 | Separate `wifi@1` alongside the existing `port@1` with the same port number | The enumerated device bound to `port@1`. Its PHY showed the firmware’s fallback MAC. |
 | Properties moved to `port@1` and GPIO driven high at startup | The module enumerated after boot. OpenWrt matched the radio by USB path and hostapd started the AP in NOHT mode. |
 
-Linux reported an NVMEM supplier dependency on an earlier local DTS variant with a separate `wifi@1` node and a disabled USB PHY. After removing the local reference, EHCI still deferred until `usb_phy0` was enabled. These observations apply to those local variants. Josef reported working NVMEM in his test. The complete upstream DTS and its ART MAC cell remain outside the scope of our hardware tests.
+Linux reported an NVMEM supplier dependency on an earlier local DTS variant with a separate `wifi@1` node and a disabled USB PHY. After removing the local reference, EHCI still deferred until `usb_phy0` was enabled. These observations apply to those earlier variants. Josef reported working NVMEM in his test. The later exact-PR test below covers the complete upstream DTS and its ART MAC cell.
 
 The tested `HT20` setup failed to start the AP with this firmware and build. The driver logged `Firmware lacks RSN-CAP-OVERRIDE, so HT (802.11n) is disabled.` `NOHT` started the AP in this test. The published driver series reports separate WPA2 station and AP data tests on AC2350.
 
@@ -59,6 +59,18 @@ During the 30-minute run, hostapd logged five inactivity disassociations. Each o
 The hostapd control interface counted one associated and authorized station while `iw station dump` returned an empty list. A targeted `iw station get` for that same station returned `-ENOENT`. The built ath6kl source has a `get_station` callback that rejects addresses different from its stored BSSID, and it has no `dump_station` callback. In hostapd `ca266cc2`, the nl80211 inactivity query passes `-ENOENT` to the AP timer, which interprets it as loss of the driver-side station entry. This accounts for a regular inactivity disconnect even while hostapd still shows the station as authorized.
 
 A four-minute control changed only `ap_max_inactivity` on the test AP to 90 seconds and verified the generated hostapd setting. Both disassociations occurred exactly 90 seconds after the preceding WPA handshake. Every HTTP transfer completed, and each disassociation was followed by reauthentication in the same logged second. The timer override was removed and the test AP disabled afterward. The tests covered one AC2350 and one Windows client.
+
+## Exact OpenWrt PR #27107 hardware test
+
+The test image used the unmodified OpenWrt source tree at PR head `344eb22b2135d89eb9bac319e24866a43fc692e6`, based on `4fa2eaec7fd5f105f0c3ea0f16cdc1a955407e92`. It reported SNAPSHOT `r0-344eb22` for `ath79/generic` with Linux 6.18.67, Wi-Fi backports 7.2 and hostapd `96e58eab7e597c0e4ba5cc5a931df9b4b20057e6`. The two firmware files were supplied locally for this unit. The build used normal package selection and the DTS from the PR, including Josef Schlehofer's ART MAC cell. The `0520` AP country experiment was absent. [OpenWrt PR #27107](https://github.com/openwrt/openwrt/pull/27107)
+
+The USB radio enumerated after sysupgrade and booted firmware 5.1.0.9999 API 1. The boot FDT showed the QCA6006 port's NVMEM reference and supplied no literal MAC property on that port. The live node then had `mac-address`, consistent with the kernel's successful NVMEM lookup adding the property. The PHY's permanent address matched the six bytes at ART offset 6. The default MAC in the firmware board-data file differed. Wired LAN, WAN and both main APs were up.
+
+On three successive starts on channel 1, 20 MHz NOHT with WPA2-CCMP, hostapd reported `AP-ENABLED` and an independent receiving PHY saw exactly one `US` Country IE in each fresh frame. The host domain stayed `PL: DFS-ETSI`. This is the behaviour of the exact PR head with the tested firmware.
+
+The same Huawei Windows client associated at 802.11g, completed WPA2 and DHCP, and finished all 30 downloads and all 30 uploads of 4 MiB during the 30-minute test. Median rates were 15.07 Mb/s down and 17.53 Mb/s up. The router replied to 1,763 of 1,775 probes (6.69 ms average, 31 ms 95th percentile, 386 ms maximum). Five-second samples showed 16.0% average CPU, 66.5% peak CPU and 3.9 MiB minimum available RAM under the concurrent test and household workload.
+
+The fixed 300-second inactivity disassociation observed on the earlier 25.12.6 build did not reproduce during this test. Hostapd still showed the station as associated and authorized while `iw station dump` returned no entries and `iw station get` returned `-ENOENT` for the station. The results describe one router, one client and one 30-minute run. The client reconnected when its profile was selected after a deliberate AP restart. The test AP and temporary server were disabled afterward.
 
 ## Suggested upstream scope
 
