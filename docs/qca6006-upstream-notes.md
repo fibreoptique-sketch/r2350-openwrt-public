@@ -2,7 +2,7 @@
 
 ## Initial boot and AP startup
 
-The internal QCA6006 USB radio on one Xiaomi AIoT AC2350 enumerated during the reboot after sysupgrade. Hostapd reported `AP-ENABLED` on 2.4 GHz channel 1 at 20 MHz without HT. The test image used OpenWrt 25.12.6 for `ath79/generic`, Linux 6.12.112 and Wi-Fi backports 6.18.55 with Josef Schlehofer’s AR6006 series and local board-level changes. Both main radios and Ethernet came back after the upgrade. WPA2 client association, DHCP, two-way client traffic, sustained operation and a full power cycle were outside this test’s scope.
+The internal QCA6006 USB radio on one Xiaomi AIoT AC2350 enumerated during the reboot after sysupgrade. Hostapd reported `AP-ENABLED` on 2.4 GHz channel 1 at 20 MHz without HT. The test image used OpenWrt 25.12.6 for `ath79/generic`, Linux 6.12.112 and Wi-Fi backports 6.18.55 with Josef Schlehofer’s AR6006 series and an adaptation of his board patch. Both main radios and Ethernet came back after the upgrade. WPA2 client association, DHCP, two-way client traffic, sustained operation and a full power cycle were outside this test’s scope. [Upstream board change](https://github.com/openwrt/openwrt/pull/27107)
 
 Selected startup messages without timestamps or device-specific identifiers:
 
@@ -14,6 +14,8 @@ hostapd: phy2-ap0: AP-ENABLED
 
 ## Board-level observations
 
+Josef Schlehofer (BKPepe) authored the DTS changes for GPIO 19, the USB controller and PHY, and the QCA6006 port in “ath79: enable the QCA6006 radio on Xiaomi AIoT AC2350.” The stable-release test copy in this repository omits the upstream ART MAC cell and the corresponding port properties. The table records measurements on our test variants. [OpenWrt PR #27107](https://github.com/openwrt/openwrt/pull/27107) · [Original commit](https://github.com/openwrt/openwrt/commit/9d54f1187f6235b1e66972edaefddde09e10e8bd)
+
 | Condition | Observed result |
 |---|---|
 | USB host enabled while its `usb_phy0` provider remained disabled | The EHCI probe deferred and the radio did not enumerate. |
@@ -22,7 +24,7 @@ hostapd: phy2-ap0: AP-ENABLED
 | Separate `wifi@1` alongside the existing `port@1` with the same port number | The enumerated device bound to `port@1`. Its PHY showed the firmware’s fallback MAC. |
 | Properties moved to `port@1` and GPIO driven high at startup | The module enumerated after boot. OpenWrt matched the radio by USB path and hostapd started the AP in NOHT mode. |
 
-With the earlier DT description, Linux also reported an NVMEM supplier dependency. After removing that reference, the EHCI probe still deferred until the USB PHY was enabled. This observation applies to the tested DT. The author of the driver series reported a working NVMEM case in a separate test.
+Linux reported an NVMEM supplier dependency on an earlier local DTS variant with a separate `wifi@1` node and a disabled USB PHY. After removing the local reference, EHCI still deferred until `usb_phy0` was enabled. These observations apply to those local variants. Josef reported working NVMEM in his test. The complete upstream DTS and its ART MAC cell remain outside the scope of our hardware tests.
 
 The tested `HT20` setup failed to start the AP with this firmware and build. The driver logged `Firmware lacks RSN-CAP-OVERRIDE, so HT (802.11n) is disabled.` `NOHT` started the AP in this test. The published driver series reports separate WPA2 station and AP data tests on AC2350.
 
@@ -60,7 +62,7 @@ A four-minute control changed only `ap_max_inactivity` on the test AP to 90 seco
 
 ## Suggested upstream scope
 
-A board patch for review can enable `usb_phy0` together with `usb0`, document the measured GPIO behavior and augment the existing USB port node. Any common board patch needs a correct per-unit MAC source.
+Josef’s upstream PR is the review venue for the board DTS and its NVMEM MAC source. The hardware observations above document what happened on the tested variants and can inform that discussion. [OpenWrt PR #27107](https://github.com/openwrt/openwrt/pull/27107)
 
 The two firmware files came from the owner’s AC2350 and remain local. Distribution of the blobs, board data or complete images requires licensing terms that cover the exact files.
 

@@ -1,6 +1,6 @@
 # OpenWrt on the Xiaomi AIoT AC2350
 
-This project records board bring-up and compatibility tests for the Xiaomi AIoT AC2350 (R2350), with particular attention to the internal QCA6006 USB radio. It publishes the board changes, upstream-derived Wi-Fi patches, and a hardware test report.
+This project records compatibility tests for the Xiaomi AIoT AC2350 (R2350), with particular attention to the internal QCA6006 USB radio. It shares hardware observations, a stable-release adaptation of upstream patches and a separate AP country experiment.
 
 **AI disclosure.** AI was used throughout the project, including research, implementation, test tooling and documentation. The project owner is not a technical specialist. Hardware observations came from a physical router. Upstream software and patches retain their original attribution.
 
@@ -10,7 +10,7 @@ On OpenWrt 25.12.6 for `ath79/generic` with Linux 6.12.112 and Wi-Fi backports 6
 
 ## Source files
 
-- `device/ac2350-qca6006-usb.patch` enables the USB PHY and host, sets the startup GPIO level observed to enable enumeration, and describes the existing downstream USB port. A model-wide integration still needs a verified per-unit MAC source.
+- [`device/ac2350-qca6006-usb.patch`](device/ac2350-qca6006-usb.patch) is a test adaptation of **Josef Schlehofer (BKPepe)**’s board patch, “ath79: enable the QCA6006 radio on Xiaomi AIoT AC2350.” The public test copy omits the ART NVMEM MAC cell and its consumer properties. The complete board change and DTS review are in the upstream PR. [OpenWrt PR #27107](https://github.com/openwrt/openwrt/pull/27107) · [Original commit](https://github.com/openwrt/openwrt/commit/9d54f1187f6235b1e66972edaefddde09e10e8bd)
 - `patches/mac80211/ath/` and `patches/hostapd/` hold the driver and hostapd patches used as the basis for the radio experiments. Consult their headers for upstream authorship.
 - `patches/experimental/` contains the opt-in AP country patch. The follow-up verified a single `PL` Country IE on two AP starts and WPA2, DHCP and two-way traffic with a Huawei Windows laptop. [Follow-up hardware report](docs/qca6006-upstream-notes.md#ap-specific-wmi-country-command)
 - `scripts/check-board-patch.sh` checks the board patch against an official OpenWrt release tag.

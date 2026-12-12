@@ -1,3 +1,11 @@
+From: Josef Schlehofer (BKPepe)
+Subject: ath79: enable the QCA6006 radio on Xiaomi AIoT AC2350
+Upstream-PR: https://github.com/openwrt/openwrt/pull/27107
+Upstream-Commit: https://github.com/openwrt/openwrt/commit/9d54f1187f6235b1e66972edaefddde09e10e8bd
+
+Stable-release test adaptation. It omits the ART NVMEM MAC cell and its
+consumer properties. Refer to the upstream PR for the full board change.
+
 diff --git a/target/linux/ath79/dts/qca9563_xiaomi_aiot-ac2350.dts b/target/linux/ath79/dts/qca9563_xiaomi_aiot-ac2350.dts
 --- a/target/linux/ath79/dts/qca9563_xiaomi_aiot-ac2350.dts
 +++ b/target/linux/ath79/dts/qca9563_xiaomi_aiot-ac2350.dts
