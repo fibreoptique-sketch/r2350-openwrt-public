@@ -1,5 +1,10 @@
 # Xiaomi AC2350 QCA6006 boot and AP startup test report
 
+<!--
+SPDX-FileCopyrightText: 2026 fibreoptique-sketch
+SPDX-License-Identifier: CC-BY-4.0
+-->
+
 ## Initial boot and AP startup
 
 The internal QCA6006 USB radio on one Xiaomi AIoT AC2350 enumerated during the reboot after sysupgrade. Hostapd reported `AP-ENABLED` on 2.4 GHz channel 1 at 20 MHz without HT. The test image used OpenWrt 25.12.6 for `ath79/generic`, Linux 6.12.112 and Wi-Fi backports 6.18.55 with Josef Schlehofer’s AR6006 series and an adaptation of his board patch. Both main radios and Ethernet came back after the upgrade. WPA2 client association, DHCP, two-way client traffic, sustained operation and a full power cycle were outside this test’s scope. [Upstream board change](https://github.com/openwrt/openwrt/pull/27107)

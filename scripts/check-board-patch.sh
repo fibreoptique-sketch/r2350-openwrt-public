@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 fibreoptique-sketch
+# SPDX-License-Identifier: MIT
 set -euo pipefail
 
 tag="${1:-v25.12.6}"

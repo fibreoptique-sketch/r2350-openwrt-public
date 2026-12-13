@@ -1,5 +1,10 @@
 # Report a QCA6006 test on the Xiaomi AIoT AC2350
 
+<!--
+SPDX-FileCopyrightText: 2026 fibreoptique-sketch
+SPDX-License-Identifier: CC-BY-4.0
+-->
+
 Use this worksheet with a test build that includes QCA6006 support. Start with the short test and record the first failure if a later step becomes impossible. Test within your local wireless regulations. Preserve wired access during testing and restore your normal configuration afterward. [Example hardware report](qca6006-upstream-notes.md#exact-openwrt-pr-27107-hardware-test)
 
 ## Short test

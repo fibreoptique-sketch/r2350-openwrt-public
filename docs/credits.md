@@ -1,5 +1,10 @@
 # Credits and source provenance
 
+<!--
+SPDX-FileCopyrightText: 2026 fibreoptique-sketch
+SPDX-License-Identifier: CC-BY-4.0
+-->
+
 [fibreoptique-sketch](https://github.com/fibreoptique-sketch) maintains this hardware-testing project. AI assisted the local analysis, integration, testing and documentation. The observations were made on a physical router. [Project contact](https://github.com/fibreoptique-sketch/r2350-openwrt-public/issues)
 
 | Work | Original contributor and source | Work in this repository |

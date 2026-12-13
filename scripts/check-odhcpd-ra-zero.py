@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 fibreoptique-sketch
+# SPDX-License-Identifier: MIT
 """Compare two native odhcpd builds in an isolated Linux network namespace."""
 
 import argparse
