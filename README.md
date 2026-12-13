@@ -36,7 +36,7 @@ This checks whether the board patch applies to the selected official OpenWrt tag
 
 ## Firmware and licensing
 
-The QCA6006 tests used firmware and board data obtained from the owner’s AC2350. Distribution of those files and any image containing them requires terms covering those particular files. This repository contains source patches and documentation. Original license notices and upstream attribution continue to apply. [OpenWrt COPYING](https://github.com/openwrt/openwrt/blob/main/COPYING) · [AR6006 firmware discussion](https://lore-kernel.gnuweeb.org/linux-wireless/20261129142154.53536-1-pepe.schlehofer%40gmail.com/)
+The QCA6006 tests used firmware and board data obtained from the owner’s AC2350. Distribution of those files and any image containing them requires terms covering those particular files. This repository contains source patches and documentation. Original license notices and upstream attribution continue to apply. [Local copy of the upstream OpenWrt notice](COPYING.openwrt) · [OpenWrt COPYING](https://github.com/openwrt/openwrt/blob/main/COPYING) · [AR6006 firmware discussion](https://lore-kernel.gnuweeb.org/linux-wireless/20261129142154.53536-1-pepe.schlehofer%40gmail.com/)
 
 ## Router Advertisement regression test
 
