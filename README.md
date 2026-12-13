@@ -2,7 +2,11 @@
 
 This project records compatibility tests for the Xiaomi AIoT AC2350 (R2350), with particular attention to the internal QCA6006 USB radio. It shares hardware observations, a stable-release adaptation of upstream patches and a separate AP country experiment.
 
-**AI disclosure.** AI was used throughout the project, including research, implementation, test tooling and documentation. The project owner is not a technical specialist. Hardware observations came from a physical router. Upstream software and patches retain their original attribution.
+**AI disclosure.** The issues described here surfaced during day-to-day work with the router. AI assisted with source analysis, local fixes, testing and documentation. The project owner is not a technical specialist. Hardware observations came from a physical router. Upstream software and patches retain their original attribution.
+
+## Project attribution and contact
+
+Project owner and maintainer [fibreoptique-sketch](https://github.com/fibreoptique-sketch) can be contacted through the [project issue tracker](https://github.com/fibreoptique-sketch/r2350-openwrt-public/issues). [Josef Schlehofer (BKPepe)](https://github.com/BKPepe) authored the upstream DTS and driver series tested here. Refer to the individual patch headers for other upstream authors. [OpenWrt PR #27107](https://github.com/openwrt/openwrt/pull/27107)
 
 ## Hardware result
 
