@@ -1,6 +1,6 @@
 # Reproduce the odhcpd warning for an intentional zero router lifetime
 
-An IPv6 LAN can advertise a local prefix and DNS while setting the Router Advertisement header lifetime to zero. This fixture checks the warning and the lifetimes in packets received on the peer of an isolated veth pair. It grew out of routine work on an AC2350 with AI assistance. The earlier warning change was proposed by `rpigott`. [Prior proposal and runtime results](https://github.com/openwrt/odhcpd/pull/210#issuecomment-7668086938) · [Related lifetime changes](https://github.com/openwrt/odhcpd/pull/441)
+An IPv6 LAN can advertise a local prefix and DNS while setting the Router Advertisement header lifetime to zero. This fixture checks the warning and the lifetimes in packets received on the peer of an isolated veth pair. It grew out of routine work on an AC2350 with AI assistance. `rpigott` proposed the earlier warning change and David Härdeman (Alphix) authored the related lifetime corrections. [Prior proposal](https://github.com/openwrt/odhcpd/pull/210) · [Related lifetime changes](https://github.com/openwrt/odhcpd/pull/441) · [Local runtime results](https://github.com/openwrt/odhcpd/pull/210#issuecomment-7668086938)
 
 ## Run the test
 

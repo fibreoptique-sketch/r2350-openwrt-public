@@ -4,6 +4,11 @@ Use the documented three-byte AP country command before AP commit.
 Copy the Country IE string supplied by hostapd. The firmware constructs
 the beacon and independent reception determines the hardware result.
 
+Local AP-start integration by the R2350 project, built on Josef
+Schlehofer's QCA6006 series and the existing Atheros WMI command.
+Driver series: https://github.com/openwrt/openwrt/pull/27107
+Historical implementation: https://android.googlesource.com/kernel/msm/+/bd22f5cfcfe8f68bf43b72daf4530cd7eedc9b7a/drivers/staging/ath6kl/wmi/wmi.c
+
 --- a/drivers/net/wireless/ath/ath6kl/cfg80211.c
 +++ b/drivers/net/wireless/ath/ath6kl/cfg80211.c
 @@ -2805,6 +2805,7 @@

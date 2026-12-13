@@ -8,6 +8,8 @@ This project records compatibility tests for the Xiaomi AIoT AC2350 (R2350), wit
 
 Project owner and maintainer [fibreoptique-sketch](https://github.com/fibreoptique-sketch) can be contacted through the [project issue tracker](https://github.com/fibreoptique-sketch/r2350-openwrt-public/issues). [Josef Schlehofer (BKPepe)](https://github.com/BKPepe) authored the upstream DTS and driver series tested here. Refer to the individual patch headers for other upstream authors. [OpenWrt PR #27107](https://github.com/openwrt/openwrt/pull/27107)
 
+[Credits and source provenance](docs/credits.md) · [Contribution guidelines](docs/CONTRIBUTING.md)
+
 ## Hardware result
 
 On OpenWrt 25.12.6 for `ath79/generic` with Linux 6.12.112 and Wi-Fi backports 6.18.55, the radio enumerated during the reboot after sysupgrade. The driver loaded firmware 5.1.0.9999 API 1 and hostapd reported `AP-ENABLED` on 2.4 GHz channel 1 in NOHT mode. Ethernet and both main radios returned after the upgrade. [Hardware test report](docs/qca6006-upstream-notes.md) · [Public report](https://gist.github.com/fibreoptique-sketch/6f696565a32e45ab58f9f8294348e740)
@@ -36,7 +38,7 @@ This checks whether the board patch applies to the selected official OpenWrt tag
 
 ## Firmware and licensing
 
-The QCA6006 tests used firmware and board data obtained from the owner’s AC2350. Distribution of those files and any image containing them requires terms covering those particular files. This repository contains source patches and documentation. Original license notices and upstream attribution continue to apply. [Local copy of the upstream OpenWrt notice](COPYING.openwrt) · [OpenWrt COPYING](https://github.com/openwrt/openwrt/blob/main/COPYING) · [AR6006 firmware discussion](https://lore-kernel.gnuweeb.org/linux-wireless/20261129142154.53536-1-pepe.schlehofer%40gmail.com/)
+The QCA6006 tests used firmware and board data obtained from the owner’s AC2350. Distribution of those files and any image containing them requires terms covering those particular files. This repository contains source patches, test tools and documentation. Original license notices and upstream attribution continue to apply. The linked OpenWrt notice and GPL text document the upstream terms. A project-wide license for separately authored materials has yet to be declared. [Upstream OpenWrt notice](COPYING.openwrt) · [Referenced GPL text](LICENSES/GPL-2.0) · [AR6006 firmware discussion](https://lore-kernel.gnuweeb.org/linux-wireless/20261129142154.53536-1-pepe.schlehofer%40gmail.com/)
 
 ## Router Advertisement regression test
 

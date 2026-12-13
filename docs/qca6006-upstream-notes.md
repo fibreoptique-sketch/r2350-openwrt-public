@@ -30,6 +30,8 @@ The tested `HT20` setup failed to start the AP with this firmware and build. The
 
 ## AP-specific WMI country command
 
+Josef Schlehofer explained that the firmware generates the beacon and that the hostapd Country IE does not reach it through the existing driver path. He also pointed out a separate, untested path through board data. The following observations came from the project's hardware tests. [Josef's technical feedback](https://github.com/fibreoptique-sketch/r2350-openwrt-public/issues/1#issuecomment-7652137717)
+
 On OpenWrt 25.12.6 (`r33311-981c978eff`), Linux 6.12.112 and Wi-Fi backports 6.18.55, the [experimental patch](../patches/experimental/0520-ath6kl-set-AR6006-AP-country-command.patch) sends `WMI_AP_SET_COUNTRY_CMDID` (`0xf014`) before AP profile commit for the AR6006 target. Its three-byte payload is the country string from the hostapd Country IE, including the environment byte. Build with the driver patches `0500`–`0513`, the local board and hostapd patches, and this one additional experiment. [Historical command layout](https://github.com/torvalds/linux/blob/v2.6.38/drivers/staging/ath6kl/include/common/wmi.h)
 
 The local driver diffs matched the normalized patch IDs at OpenWrt PR head `344eb22b2135d89eb9bac319e24866a43fc692e6`. Local `0500`–`0511` match PR patch prefixes `101`–`112`, local `0512` matches `010`, and local `0513` matches `113`. The test also used the [board patch](../device/ac2350-qca6006-usb.patch) with per-unit data supplied locally and the [hostapd patch](../patches/hostapd/951-nl80211-avoid-setting-identical-interface-mac.patch). Its scope is the listed driver patches and the separate country patch on this hardware and release build. [OpenWrt PR #27107](https://github.com/openwrt/openwrt/pull/27107)
