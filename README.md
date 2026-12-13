@@ -14,6 +14,8 @@ On OpenWrt 25.12.6 for `ath79/generic` with Linux 6.12.112 and Wi-Fi backports 6
 
 The later hardware test of the exact PR #27107 revision verified the ART MAC cell in Josef Schlehofer’s DTS. The AP advertised `US` on three starts. A single client completed the 30-minute trial with zero inactivity disassociations. [Exact PR test results](docs/qca6006-upstream-notes.md#exact-openwrt-pr-27107-hardware-test) · [Upstream discussion](https://github.com/openwrt/openwrt/pull/27107#issuecomment-7659173110)
 
+If you have another AC2350 with a QCA6006-enabled test build, use the [hardware test worksheet](docs/qca6006-test-worksheet.md) to submit a comparable result. A report that stops at the first failing step is useful too.
+
 ## Source files
 
 - [`device/ac2350-qca6006-usb.patch`](device/ac2350-qca6006-usb.patch) is a test adaptation of **Josef Schlehofer (BKPepe)**’s board patch, “ath79: enable the QCA6006 radio on Xiaomi AIoT AC2350.” The public test copy omits the ART NVMEM MAC cell and its consumer properties. The complete board change and DTS review are in the upstream PR. [OpenWrt PR #27107](https://github.com/openwrt/openwrt/pull/27107) · [Original commit](https://github.com/openwrt/openwrt/commit/9d54f1187f6235b1e66972edaefddde09e10e8bd)
