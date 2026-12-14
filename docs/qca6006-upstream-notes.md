@@ -79,13 +79,21 @@ The same Huawei Windows client associated at 802.11g, completed WPA2 and DHCP, a
 
 The fixed 300-second inactivity disassociation observed on the earlier 25.12.6 build did not reproduce during this test. Hostapd still showed the station as associated and authorized while `iw station dump` returned no entries and `iw station get` returned `-ENOENT` for the station. The results describe one router, one client and one 30-minute run. The client reconnected when its profile was selected after a deliberate AP restart. The test AP and temporary server were disabled afterward.
 
+## Country IE startup checks
+
+An isolated WSL2 test used Linux `6.18.58.1`, `mac80211_hwsim`, and Ubuntu hostapd `2.11`. Each run used two virtual PHYs in a fresh network namespace, with one running an 802.11g WPA2-CCMP AP on channel 1 and the other scanning 2412 MHz. Both runs logged `AP-ENABLED`. The peer's scan recorded one `PL` Country Information Element (IE) in the probe response with `country_code=PL` and `ieee80211d=1`, and zero Country IEs when both settings were omitted. The virtual test covers hostapd's Country IE and AP startup behavior. Josef Schlehofer's separate `hwsim` tests covered the OpenWrt `hostapd.uc` and Wi-Fi script changes. [Linux Wireless hwsim documentation](https://wireless.docs.kernel.org/en/latest/en/users/drivers/mac80211_hwsim.html) · [OpenWrt PR #27107](https://github.com/openwrt/openwrt/pull/27107)
+
+The opt-in `0520` patch applied to the prepared ath6kl backports at the tested PR head `344eb22b2135d89eb9bac319e24866a43fc692e6`. The changed `cfg80211.o` and `wmi.o` objects compiled with that build's MIPS Kbuild flags. A C harness extracted the decision path and checked the three-byte WMI payload, error propagation, and the AR6006 target guard. The patched AR6006 path returned `-EINVAL` for an absent Country IE, an absent beacon tail, and malformed or lowercase country data. The combined build was checked through object compilation and the harness. A full image build and boot with that combination remain unverified. [Experimental patch](../patches/experimental/0520-ath6kl-set-AR6006-AP-country-command.patch)
+
+These results identify an AP startup case to review before considering the experiment for upstream. The expected behavior for missing country information is still open. A paired AC2350 test with and without `0520`, using the same OpenWrt revision and firmware, should cover AP startup, the Country IE received over the air, and client traffic with a valid local country configuration. The virtual PHY covers only the hostapd and mac80211 path. AR6006 firmware and WMI behavior require hardware testing, and observing a Country IE alone cannot establish regulatory compliance. [Country mismatch discussion](https://github.com/fibreoptique-sketch/r2350-openwrt-public/issues/1)
+
 ## Suggested upstream scope
 
 Josef’s upstream PR is the review venue for the board DTS and its NVMEM MAC source. The hardware observations above document what happened on the tested variants and can inform that discussion. [OpenWrt PR #27107](https://github.com/openwrt/openwrt/pull/27107)
 
 The two firmware files came from the owner’s AC2350 and remain local. Distribution of the blobs, board data or complete images requires licensing terms that cover the exact files.
 
-AI was used throughout the local project work, including research, implementation, test tooling and this report. The project owner is not a technical specialist. The observations come from a physical router. Upstream patches are credited to their original authors.
+AI was used throughout the local project work, including research, implementation, test tooling and this report. The project owner is not a technical specialist. The hardware observations come from a physical router. Upstream patches are credited to their original authors.
 
 - [Original OpenWrt support for the AC2350](https://lists.infradead.org/pipermail/lede-commits/2021-July/011117.html)
 - [AR6006 support series and author’s hardware tests](https://lkml.rescloud.iu.edu/2611.3/16389.html)
