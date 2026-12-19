@@ -23,6 +23,10 @@ The later hardware test of the exact PR #27107 revision verified the ART MAC cel
 
 If you have another AC2350 with a QCA6006-enabled test build, use the [hardware test worksheet](docs/qca6006-test-worksheet.md) to submit a comparable result. A report that stops at the first failing step is useful too.
 
+## QCA8337 switch and DSA
+
+On one AC2350, a local OpenWrt 25.12.6 backport of [Josef Schlehofer’s DSA conversion](https://github.com/openwrt/openwrt/pull/27108) brought up WAN and all three LAN interfaces automatically. The [hardware report](docs/ac2350-dsa-hardware.md) covers the local changes, two earlier trials that required recovery, WAN indicators, routing measurements and remaining tests. The upstream Linux 6.18 build still needs a hardware test.
+
 ## Source files
 
 - [`device/ac2350-qca6006-usb.patch`](device/ac2350-qca6006-usb.patch) is a test adaptation of **Josef Schlehofer (BKPepe)**’s board patch, “ath79: enable the QCA6006 radio on Xiaomi AIoT AC2350.” The public test copy omits the ART NVMEM MAC cell and its consumer properties. The complete board change and DTS review are in the upstream PR. [OpenWrt PR #27107](https://github.com/openwrt/openwrt/pull/27107) · [Original commit](https://github.com/openwrt/openwrt/commit/9d54f1187f6235b1e66972edaefddde09e10e8bd)
