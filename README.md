@@ -7,6 +7,11 @@ SPDX-License-Identifier: CC-BY-4.0
 
 This project records compatibility tests for the Xiaomi AIoT AC2350 (R2350), with particular attention to the internal QCA6006 USB radio. It shares hardware observations, a stable-release adaptation of upstream patches and a separate AP country experiment.
 
+## Downstream test reports
+
+- [0539 — WMI submission failures and AP telemetry](docs/0539-wmi.md) includes fault injection results and controls.
+- [0542 — PHY defaults at startup](docs/0542-netifd.md) compares three warm upgrades and five simulated configurations.
+
 **AI disclosure.** The issues described here surfaced during day-to-day work with the router. AI assisted with source analysis, local fixes, testing and documentation. The project owner is not a technical specialist. Hardware observations came from a physical router. Upstream software and patches retain their original attribution.
 
 ## Project attribution and contact
