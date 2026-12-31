@@ -30,7 +30,7 @@ If you have another AC2350 with a QCA6006-enabled test build, use the [hardware 
 
 ## QCA8337 switch and DSA
 
-On one AC2350, a local OpenWrt 25.12.6 backport of [Josef Schlehofer’s DSA conversion](https://github.com/openwrt/openwrt/pull/27108) brought up WAN and all three LAN interfaces automatically. The [hardware report](docs/ac2350-dsa-hardware.md) covers the local changes, two earlier trials that required recovery, WAN indicators, routing measurements and remaining tests. The upstream Linux 6.18 build still needs a hardware test.
+The [hardware report](docs/ac2350-dsa-hardware.md) covers the original 25.12.6 trials and a 25.12.7 cold start on one AC2350 using a local adaptation of [Josef Schlehofer’s DSA conversion](https://github.com/openwrt/openwrt/pull/27108). Separate reports examine [RX alignment](docs/ac2350-rx-alignment.md) and [software flow offload](docs/ac2350-flow-offload.md). These are archived observations. We have ended this series of experiments and will not repeat the tests.
 
 ## Source files
 

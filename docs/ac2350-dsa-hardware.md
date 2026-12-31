@@ -5,9 +5,21 @@ SPDX-FileCopyrightText: 2026 fibreoptique-sketch
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
-**19 December 2026, one R2350.** All four Ethernet interfaces came up automatically after a clean upgrade on a modified OpenWrt 25.12.6 build. The WAN socket worked as `wan`. All three LAN interfaces forwarded traffic. The order of the physical LAN sockets remains unverified.
+## 31 December 2026 follow-up on OpenWrt 25.12.7
 
-[Josef Schlehofer (BKPepe)](https://github.com/BKPepe) authored the DSA conversion in [OpenWrt PR #27108](https://github.com/openwrt/openwrt/pull/27108). This report describes a local adaptation. We have no hardware result for the unmodified Linux 6.18 tree.
+On one cold start with both the router and modem power-cycled, the LAN bridge came up and WAN negotiated 1 Gbit/s full duplex. The router obtained two 20-second DHCP leases before the regular eight-hour lease. Upstream DNS socket errors were confined to a 31-second window during that transition. LAN DNS, external HTTPS and both main Wi-Fi networks worked afterwards. This sequence alone cannot identify the cause of the temporary leases.
+
+This build used [OpenWrt 25.12.7](https://github.com/openwrt/openwrt/tree/be3d18fc70e57c6bda02945756935599bf4bb56b), Linux 6.12.122 and the release `ag71xx-legacy` driver. We adapted [BKPepe’s DSA conversion](https://github.com/openwrt/openwrt/commit/7ffa1829bc59c83038883646533236e142227bce) to the stable board files and used the normal boot sequence. The image included a separate QCA83xx PHY module, [the active-low reset button fix](https://github.com/openwrt/openwrt/commit/d1eac604626aa0d4baf30634a41e8031e74d74fa), six LuCI updates to `26.363.61380~1d5ca2b` and two local service changes. One lets dnsmasq start if the temporary AdBlock Fast servers file is absent. The other handles a configured zero router lifetime in odhcpd.
+
+The USB radio stayed disabled. We used patches 101–125 from [BKPepe’s radio series](https://github.com/openwrt/openwrt/commit/c3b249b1b3f93852cb610510d55776334c198492), adjusting only 116 and 124 for the stable APIs. We numbered the hostapd patch 971 locally.
+
+The [flow offload comparison](ac2350-flow-offload.md) used this build. The [RX alignment experiment](ac2350-rx-alignment.md) used a separate Linux 6.18.71 build. Both kept DSA enabled.
+
+## 19 December 2026 trials on OpenWrt 25.12.6
+
+All four Ethernet interfaces came up automatically after a clean upgrade on a modified OpenWrt 25.12.6 build. The WAN socket worked as `wan`. All three LAN interfaces forwarded traffic. The order of the physical LAN sockets remains unverified.
+
+[Josef Schlehofer (BKPepe)](https://github.com/BKPepe) authored the DSA conversion in [OpenWrt PR #27108](https://github.com/openwrt/openwrt/pull/27108). This report describes a local adaptation. We have no hardware result for the unmodified DSA series in #27108.
 
 ## What was tested
 
@@ -28,11 +40,11 @@ Two earlier local trials lost management access and required TFTP recovery. A lo
 1. **Manual startup.** After Wi-Fi management worked, we loaded `ag71xx_legacy`, `ag71xx_legacy_mdio` and `qca8k` in sequence. The CPU link reported 1 Gbit/s full-duplex SGMII.
 2. **Ports.** With the modem disconnected, all three LAN interfaces had carrier. We observed traffic in both directions on each member of `br-lan`. The WAN interface stayed outside the bridge. After reconnecting the modem to the WAN socket, `ifup wan` obtained an IPv4 DHCP lease and a default route. DNS and HTTPS from a client worked.
 3. **Indicators.** The owner saw steady blue at the front and flashing green at the rear WAN jack. The front LED followed the `wan` netdev link with RX/TX triggers disabled. Link-down and the PR's default activity triggers remain untested.
-4. **Automatic startup.** The next build waited for Wi-Fi management and firewall readiness, then repeated the driver sequence and requested WAN automatically. Wi-Fi was ready at 87.46 s, the switch at 93.22 s and WAN carrier at 98.43 s. The same boot ran for over three hours with zero recorded WAN carrier losses. A separate cold boot remains untested.
+4. **Automatic startup.** The next build waited for Wi-Fi management and firewall readiness, then repeated the driver sequence and requested WAN automatically. Wi-Fi was ready at 87.46 s, the switch at 93.22 s and WAN carrier at 98.43 s. The same boot ran for over three hours with zero recorded WAN carrier losses. We did not cold-boot this 25.12.6 build.
 
 ## Routing measurements
 
-Software flow offload was enabled and hardware flow offload was disabled throughout. The automatic build carried an ordinary wired download on a 150/20 Mb/s service. The figures include background traffic and link overhead. We sampled interface byte counters and CPU ticks from `/proc/stat` 13 times per interval. Rates use the byte delta multiplied by eight, divided by elapsed seconds and one million. CPU busy excludes idle and iowait.
+Software flow offload was enabled and hardware flow offload was disabled throughout the 25.12.6 tests. The automatic build carried an ordinary wired download on a 150 Mb/s downstream service. We previously listed a 20 Mb/s upstream tier without independent confirmation. The figures include background traffic and link overhead. We sampled interface byte counters and CPU ticks from `/proc/stat` 13 times per interval. Rates use the byte delta multiplied by eight, divided by elapsed seconds and one million. CPU busy excludes idle and iowait.
 
 | Observation | Duration | WAN RX | LAN3 TX | Mean CPU busy |
 | --- | ---: | ---: | ---: | ---: |
@@ -52,10 +64,8 @@ The same 5 GHz client used IPv4 HTTPS to Cloudflare on different days. We altern
 
 Wi-Fi rates, background traffic and Internet conditions differed. The results cannot establish a routing speedup or quantify a regression. The [wired comparison discussed in #17249](https://github.com/openwrt/openwrt/pull/17249#issuecomment-5756232321) would require the same isolated wired peers, settings and traffic in both directions on each build.
 
-## Remaining checks
+## Limits of the archived trials
 
-- Connect a single active cable to each numbered LAN socket in turn and correlate the physical label with the interface carrier transition.
-- Observe the front WAN LED with the link down and under traffic using the PR's default triggers.
-- Compare wired forwarding on both builds and test the upstream revision with its original driver selection and startup order.
+We did not map each numbered LAN socket to its interface, check the front WAN LED with the PR’s default triggers or compare wired forwarding under identical conditions. The experimental work has ended. We will not revisit these variants or repeat the tests.
 
 The device owner is a non-technical user. AI assisted with the builds, test automation, analysis and writing. [Project contact](https://github.com/fibreoptique-sketch/r2350-openwrt-public/issues)
